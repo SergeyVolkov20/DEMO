@@ -1,29 +1,64 @@
 {% extends 'base.html' %}
 {% block content %}
-<h2>Панель администратора</h2>
-<table border="1" cellpadding="5">
-    <tr>
-        <th>ID</th><th>Юзер</th><th>Транспорт</th><th>Статус</th><th>Изменить статус</th>
-    </tr>
-    {% for a in page_obj %}
-    <tr>
+<div class="d-flex justify-content-between align-items-center mb-4">
+  <h1>Панель администратора</h1>
+  <a href="{% url 'admin_login' %}" class="btn btn-outline-secondary btn-sm">Выйти</a>
+</div>
+
+<form class="row g-2 mb-3 bg-white p-3 rounded shadow-sm">
+  <div class="col-auto">
+    <select name="status" class="form-select">
+      <option value="">Все статусы</option>
+      {% for code, label in statuses %}
+        <option value="{{ code }}" {% if status_filter == code %}selected{% endif %}>{{ label }}</option>
+      {% endfor %}
+    </select>
+  </div>
+  <div class="col-auto"><button class="btn btn-primary">Применить фильтр</button></div>
+</form>
+
+<div class="table-responsive bg-white shadow-sm rounded">
+  <table class="table table-hover align-middle mb-0">
+    <thead class="table-light">
+      <tr><th>ID</th><th>Пользователь</th><th>Транспорт</th><th>Дата</th><th>Статус</th><th>Изменить</th></tr>
+    </thead>
+    <tbody>
+      {% for a in page_obj %}
+      <tr>
         <td>{{ a.id }}</td>
         <td>{{ a.user.username }}</td>
         <td>{{ a.transport.name }}</td>
-        <td>{{ a.get_status_display }}</td>
+        <td>{{ a.start_date|date:"d.m.Y" }}</td>
         <td>
-            <form method="post">
-                {% csrf_token %}
-                <input type="hidden" name="app_id" value="{{ a.id }}">
-                <select name="status">
-                    <option value="new">Новая</option>
-                    <option value="active">Идет обучение</option>
-                    <option value="done">Обучение завершено</option>
-                </select>
-                <button type="submit">OK</button>
-            </form>
+          {% if a.status == 'new' %}<span class="badge bg-secondary">Новая</span>
+          {% elif a.status == 'active' %}<span class="badge bg-primary">Идет обучение</span>
+          {% else %}<span class="badge bg-success">Завершено</span>{% endif %}
         </td>
-    </tr>
-    {% endfor %}
-</table>
+        <td>
+          <form method="post" class="d-flex gap-1">
+            {% csrf_token %}
+            <input type="hidden" name="app_id" value="{{ a.id }}">
+            <select name="status" class="form-select form-select-sm w-auto">
+              <option value="new" {% if a.status == 'new' %}selected{% endif %}>Новая</option>
+              <option value="active" {% if a.status == 'active' %}selected{% endif %}>Идет обучение</option>
+              <option value="done" {% if a.status == 'done' %}selected{% endif %}>Завершено</option>
+            </select>
+            <button type="submit" class="btn btn-sm btn-success">OK</button>
+          </form>
+        </td>
+      </tr>
+      {% endfor %}
+    </tbody>
+  </table>
+</div>
+
+{% if page_obj.has_other_pages %}
+<nav class="mt-4">
+  <ul class="pagination justify-content-center">
+    {% if page_obj.has_previous %}<li class="page-item"><a class="page-link" href="?page={{ page_obj.previous_page_number }}&status={{ status_filter }}">«</a></li>{% endif %}
+    <li class="page-item disabled"><span class="page-link">{{ page_obj.number }} из {{ page_obj.paginator.num_pages }}</span></li>
+    {% if page_obj.has_next %}<li class="page-item"><a class="page-link" href="?page={{ page_obj.next_page_number }}&status={{ status_filter }}">»</a></li>{% endif %}
+  </ul>
+</nav>
+{% endif %}
 {% endblock %}

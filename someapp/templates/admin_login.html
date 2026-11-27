@@ -1,10 +1,12 @@
 {% extends 'base.html' %}
 {% block content %}
-<h2>Вход администратора</h2>
-<form method="post">
+<div class="card p-4 mx-auto shadow-sm mt-5" style="max-width: 400px;">
+  <h2 class="mb-4 text-center">Вход администратора</h2>
+  <form method="post">
     {% csrf_token %}
-    <p>Логин: <input type="text" name="username" required></p>
-    <p>Пароль: <input type="password" name="password" required></p>
-    <button type="submit">Войти</button>
-</form>
+    <div class="mb-3"><label>Логин</label><input name="username" class="form-control" required></div>
+    <div class="mb-3"><label>Пароль</label><input name="password" type="password" class="form-control" required></div>
+    <button type="submit" class="btn btn-primary w-100">Войти</button>
+  </form>
+</div>
 {% endblock %}
