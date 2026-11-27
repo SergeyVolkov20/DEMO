@@ -1,10 +1,12 @@
 {% extends 'base.html' %}
 {% block content %}
-<h2>Вход</h2>
-<form method="post">
+<div class="card p-4 mx-auto shadow-sm mt-5" style="max-width: 400px;">
+  <h1 class="mb-4 text-center">Вход</h1>
+  <form method="post">
     {% csrf_token %}
-    {{ form.as_p }}
-    <button type="submit">Войти</button>
-</form>
-<p><a href="{% url 'register' %}">Еще не зарегистрированы? Регистрация</a></p>
+    {% for field in form %}<div class="mb-3"><label>{{ field.label }}</label>{{ field }}</div>{% endfor %}
+    <button type="submit" class="btn btn-primary w-100">Войти</button>
+    <a href="{% url 'register' %}" class="d-block text-center mt-3">Еще не зарегистрированы? Регистрация</a>
+  </form>
+</div>
 {% endblock %}

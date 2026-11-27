@@ -1,10 +1,15 @@
 {% extends 'base.html' %}
 {% block content %}
-<h2>Регистрация</h2>
-<form method="post">
+<div class="card p-4 mx-auto shadow-sm mt-4" style="max-width: 500px;">
+  <h1 class="mb-4 text-center">Регистрация</h1>
+  <form method="post">
     {% csrf_token %}
-    {{ form.as_p }}
-    <button type="submit">Зарегистрироваться</button>
-</form>
-<p><a href="{% url 'login' %}">Уже есть аккаунт? Войти</a></p>
+    {% if form.non_field_errors %}<div class="alert alert-danger">{{ form.non_field_errors }}</div>{% endif %}
+    {% for field in form %}
+      <div class="mb-3"><label>{{ field.label }}</label>{{ field }}{% if field.errors %}<div class="text-danger small">{{ field.errors|striptags }}</div>{% endif %}</div>
+    {% endfor %}
+    <button type="submit" class="btn btn-primary w-100">Зарегистрироваться</button>
+    <a href="{% url 'login' %}" class="d-block text-center mt-3">Уже есть аккаунт? Войти</a>
+  </form>
+</div>
 {% endblock %}

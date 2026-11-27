@@ -1,9 +1,11 @@
 {% extends 'base.html' %}
 {% block content %}
-<h2>Оформление заявки</h2>
-<form method="post">
+<div class="card p-4 mx-auto shadow-sm mt-5" style="max-width: 500px;">
+  <h1 class="mb-4 text-center">Оформление заявки</h1>
+  <form method="post">
     {% csrf_token %}
-    {{ form.as_p }}
-    <button type="submit">Отправить</button>
-</form>
+    {% for field in form %}<div class="mb-3"><label>{{ field.label }}</label>{{ field }}</div>{% endfor %}
+    <button type="submit" class="btn btn-success w-100">Отправить</button>
+  </form>
+</div>
 {% endblock %}
