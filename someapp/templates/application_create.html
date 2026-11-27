@@ -5,7 +5,7 @@
   <form method="post">
     {% csrf_token %}
     {% for field in form %}<div class="mb-3"><label>{{ field.label }}</label>{{ field }}</div>{% endfor %}
-    <button type="submit" class="btn btn-success w-100">Отправить</button>
+    <button type="submit" class="btn btn-primary w-100">Отправить</button>
   </form>
 </div>
 {% endblock %}
