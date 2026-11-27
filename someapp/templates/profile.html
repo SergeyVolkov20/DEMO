@@ -1,0 +1,32 @@
+{% extends 'base.html' %}
+{% block content %}
+<h2>Личный кабинет</h2>
+<p>Пользователь: {{ user.username }}</p>
+<a href="{% url 'application_create' %}">Создать заявку</a>
+<br><br>
+<table border="1" cellpadding="5">
+    <tr>
+        <th>Транспорт</th><th>Дата</th><th>Оплата</th><th>Статус</th><th>Отзыв</th>
+    </tr>
+    {% for a in applications %}
+    <tr>
+        <td>{{ a.transport.name }}</td>
+        <td>{{ a.start_date|date:"d.m.Y" }}</td>
+        <td>{{ a.payment.name }}</td>
+        <td>{{ a.get_status_display }}</td>
+        <td>
+            {% if a.status == 'done' and not a.review %}
+                <form method="post" action="{% url 'add_review' a.id %}">
+                    {% csrf_token %}
+                    Оценка (1-5): <input type="number" name="rating" min="1" max="5" required>
+                    Текст: <input type="text" name="text" required>
+                    <button type="submit">Оставить</button>
+                </form>
+            {% else %}
+                -
+            {% endif %}
+        </td>
+    </tr>
+    {% endfor %}
+</table>
+{% endblock %}
