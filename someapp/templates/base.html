@@ -1,0 +1,19 @@
+<!DOCTYPE html>
+<html>
+<head><title>Водить.РФ</title></head>
+<body>
+    <nav>
+        <a href="{% url 'login' %}">Вход</a> | 
+        <a href="{% url 'register' %}">Регистрация</a> | 
+        <a href="{% url 'profile' %}">Кабинет</a> | 
+        <a href="{% url 'admin_login' %}">Админ</a>
+    </nav>
+    <hr>
+    {% if messages %}
+        <ul>
+            {% for m in messages %}<li>{{ m }}</li>{% endfor %}
+        </ul>
+    {% endif %}
+    {% block content %}{% endblock %}
+</body>
+</html>

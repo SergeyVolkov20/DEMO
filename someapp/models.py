@@ -4,9 +4,9 @@ from django.core.validators import RegexValidator
 
 
 class User(AbstractUser):
-    full_name = models.CharField('ФИО', max_length=150)
-    birth_date = models.DateField('Дата рождения')
-    phone = models.CharField('Телефон', max_length=20)
+    full_name = models.CharField('ФИО', max_length=150, blank=True, null=True)
+    birth_date = models.DateField('Дата рождения', blank=True, null=True)
+    phone = models.CharField('Телефон', max_length=20, blank=True, null=True)
     email = models.EmailField('E-mail', unique=True)
     username = models.CharField('Логин', max_length=50, unique=True,
         validators=[RegexValidator(r'^[A-Za-z0-9]{6,}$')])
