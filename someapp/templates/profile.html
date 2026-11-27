@@ -1,32 +1,57 @@
 {% extends 'base.html' %}
 {% block content %}
-<h2>Личный кабинет</h2>
-<p>Пользователь: {{ user.username }}</p>
-<a href="{% url 'application_create' %}">Создать заявку</a>
-<br><br>
-<table border="1" cellpadding="5">
-    <tr>
-        <th>Транспорт</th><th>Дата</th><th>Оплата</th><th>Статус</th><th>Отзыв</th>
-    </tr>
-    {% for a in applications %}
-    <tr>
+<h1>Личный кабинет</h1>
+<p class="text-gray">Здравствуйте, <b>{{ user.full_name|default:user.username }}</b>!</p>
+
+<div class="slider">
+  <img src="/media/1.jpg" class="slide active" alt="Катер">
+  <img src="/media/2.jpg" class="slide" alt="Круизный лайнер">
+  <img src="/media/3.jpg" class="slide" alt="Яхта">
+  <img src="/media/4.jpg" class="slide" alt="Море">
+  <button class="slider-btn prev" onclick="moveSlide(-1)">‹</button>
+  <button class="slider-btn next" onclick="moveSlide(1)">›</button>
+</div>
+
+<div class="d-flex justify-content-between align-items-center mb-3">
+  <h2>Мои заявки</h2>
+  <a href="{% url 'application_create' %}" class="btn btn-success">Новая заявка</a>
+</div>
+
+<div class="table-responsive bg-white shadow-sm rounded">
+  <table class="table table-hover align-middle mb-0">
+    <thead class="table-light">
+      <tr><th>№</th><th>Транспорт</th><th>Дата</th><th>Оплата</th><th>Статус</th><th>Действие</th></tr>
+    </thead>
+    <tbody>
+      {% for a in applications %}
+      <tr>
+        <td>{{ a.id }}</td>
         <td>{{ a.transport.name }}</td>
         <td>{{ a.start_date|date:"d.m.Y" }}</td>
         <td>{{ a.payment.name }}</td>
-        <td>{{ a.get_status_display }}</td>
         <td>
-            {% if a.status == 'done' and not a.review %}
-                <form method="post" action="{% url 'add_review' a.id %}">
-                    {% csrf_token %}
-                    Оценка (1-5): <input type="number" name="rating" min="1" max="5" required>
-                    Текст: <input type="text" name="text" required>
-                    <button type="submit">Оставить</button>
-                </form>
-            {% else %}
-                -
-            {% endif %}
+          {% if a.status == 'new' %}<span class="badge bg-secondary">Новая</span>
+          {% elif a.status == 'active' %}<span class="badge bg-primary">Идет обучение</span>
+          {% else %}<span class="badge bg-success">Завершено</span>{% endif %}
         </td>
-    </tr>
-    {% endfor %}
-</table>
+        <td>
+          {% if a.status == 'done' %}
+            {% if a.review %} <span class="text-success small">Отзыв оставлен</span>
+            {% else %}
+            <form method="post" action="{% url 'add_review' a.id %}" class="d-flex gap-1">
+              {% csrf_token %}
+              <select name="rating" class="form-select form-select-sm w-auto">
+                <option value="5">5</option><option value="4">4</option><option value="3">3</option><option value="2">2</option><option value="1">1</option>
+              </select>
+              <input type="text" name="text" placeholder="Текст" class="form-control form-control-sm" required>
+              <button type="submit" class="btn btn-sm btn-primary">OK</button>
+            </form>
+            {% endif %}
+          {% else %} - {% endif %}
+        </td>
+      </tr>
+      {% endfor %}
+    </tbody>
+  </table>
+</div>
 {% endblock %}
