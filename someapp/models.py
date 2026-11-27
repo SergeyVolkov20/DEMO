@@ -15,9 +15,15 @@ class User(AbstractUser):
 class TransportType(models.Model):
     name = models.CharField('Название', max_length=100, unique=True)
 
+    def __str__(self):
+        return self.name
+
 
 class PaymentMethod(models.Model):
     name = models.CharField('Название', max_length=100, unique=True)
+
+    def __str__(self):
+        return self.name
 
 
 class Application(models.Model):
