@@ -1,0 +1,29 @@
+{% extends 'base.html' %}
+{% block content %}
+<h2>Панель администратора</h2>
+<table border="1" cellpadding="5">
+    <tr>
+        <th>ID</th><th>Юзер</th><th>Транспорт</th><th>Статус</th><th>Изменить статус</th>
+    </tr>
+    {% for a in page_obj %}
+    <tr>
+        <td>{{ a.id }}</td>
+        <td>{{ a.user.username }}</td>
+        <td>{{ a.transport.name }}</td>
+        <td>{{ a.get_status_display }}</td>
+        <td>
+            <form method="post">
+                {% csrf_token %}
+                <input type="hidden" name="app_id" value="{{ a.id }}">
+                <select name="status">
+                    <option value="new">Новая</option>
+                    <option value="active">Идет обучение</option>
+                    <option value="done">Обучение завершено</option>
+                </select>
+                <button type="submit">OK</button>
+            </form>
+        </td>
+    </tr>
+    {% endfor %}
+</table>
+{% endblock %}
